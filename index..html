@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marhab</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #content { width: 100%; height: 100%; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+
+  <!-- الـ runtime (TeaVM + lime.embed) -->
+  <script src="marhab.js"></script>
+
+  <script>
+    // rootPath: الفولدر اللي فيه classes.wasm ("" = نفس فولدر الصفحة)
+    // parameters: لو اللعبة محتاجة قيم من صفحة الدخول الأصلية بتتحط هنا
+    lime.embed("marhab", "content", 0, 0, {
+      rootPath: "",
+      parameters: {}
+    });
+  </script>
+</body>
+</html>
